@@ -15,6 +15,7 @@ public enum ExceptionMessage {
     SUBJECT_NAME_EXISTS("이미 사용 중인 과목 이름입니다.", HttpStatus.CONFLICT),
     EXAM_NOT_FOUND("시험 회차를 찾을 수 없습니다.", HttpStatus.NOT_FOUND),
     EXAM_DUPLICATED("같은 자격시험에 동일한 연도와 회차명이 이미 존재합니다.", HttpStatus.CONFLICT),
+    CHOICE_NOT_FOUND("보기를 찾을 수 없습니다.", HttpStatus.NOT_FOUND),
     PROBLEM_NOT_FOUND("문제를 찾을 수 없습니다.", HttpStatus.NOT_FOUND),
     PROBLEM_NUMBER_EXISTS("같은 시험 회차와 과목에 동일한 문제 번호가 이미 존재합니다.", HttpStatus.CONFLICT),
     INVALID_PROBLEM_CHOICES("보기는 1번부터 연속이어야 하며 정답은 최소 하나 이상이어야 합니다.", HttpStatus.BAD_REQUEST),

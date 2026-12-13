@@ -1,5 +1,11 @@
 # Frontend API Changelog
 
+## 2026-12-13 — v1 콘텐츠 API 임시 복구 (호환용)
+
+- 새로 설치한 옛 스토어 빌드가 첫 실행에서 내장 JS로 v1을 불러 오류가 나서, `GET /api/v1/qualification-exams/{code}/subjects`, `GET .../subjects/{subjectId}/problems`, `POST .../problems/{problemId}/check`, `POST .../solutions`를 다시 열었다. 요청·응답 모양은 삭제 전 v1과 같다.
+- 데이터는 v2 content/explanations 스냅샷에서 만들어 문제를 고치면 v1·v2가 함께 바뀐다. v1에는 보기 `imageUrl`이 없고, 보기 수는 문제마다 2~5개다.
+- 오류 코드 `CHOICE_NOT_FOUND`를 되살렸다. 새 앱은 v2만 쓴다. 새 스토어 빌드가 퍼지면 다시 삭제한다.
+
 ## 2026-11-05 — 지문 묶음 단일 항목 라벨 생략
 
 - `statementGroup`의 항목이 정확히 1개이면 `label`을 `""`로 보낼 수 있다(앞뒤 공백만 있는 값도 빈 라벨로 본다). 필드는 계속 문자열로 보낸다.

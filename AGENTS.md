@@ -12,7 +12,7 @@
 - Every JPA entity extends `BaseEntity`.
 - Use Spring `@Transactional`.
 - Use `ClockHolder` and `UuidHolder` for application time/UUID values.
-- Public content APIs live under `/api/v2/qualification-exams/{code}/**`. The only remaining v1 paths are the installed-app force-update gate `/api/v1/qualification-exams/{code}/app-version-policy` and the health checks `/api/v1/hc`, `/api/v1/env`; keep them on v1 and do not add new v1 endpoints.
+- Public content APIs live under `/api/v2/qualification-exams/{code}/**`. The only remaining v1 paths are the installed-app force-update gate `/api/v1/qualification-exams/{code}/app-version-policy` and the health checks `/api/v1/hc`, `/api/v1/env`; keep them on v1 and do not add new v1 endpoints. Temporary exception (2026-12-13): `PublicContentV1CompatController` serves the four removed v1 content endpoints from v2 data for store builds that still run the old embedded JS on first launch; delete it with its service/DTO once the new store builds have rolled out.
 - Admin APIs live under `/api/admin/**`.
 - JSON blocks are the single problem/explanation content model; do not add HTML compatibility fields.
 - Qualification exam codes are limited to `QualificationExamCode`; display names come from that enum.

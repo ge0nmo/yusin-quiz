@@ -15,6 +15,8 @@ JSON success responses use `GlobalResponse<T>` and expose payloads under `data`.
 
 The v1 content endpoints (subjects, problems, check, solutions) were removed on 2026-11-04 after the v1-only app was withdrawn; the app syncs through v2 only.
 
+Temporary compatibility (2026-12-13): the four v1 content endpoints answer again through `PublicContentV1CompatController`, built from the v2 snapshot (30s in-memory cache, `content.v1-compat.cache-seconds`). Choice images are not exposed there. Remove the controller, service, DTO and `ContentV1CompatIntegrationTest` once the new store builds (appraiser versionCode 19, real-estate-agent 2.0.0) have rolled out.
+
 ## Public contract v2
 
 - `GET /api/v2/qualification-exams/{code}/content`
